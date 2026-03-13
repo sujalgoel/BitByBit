@@ -7,8 +7,8 @@ export default function LandingPage() {
       <nav className="border-b border-border/50 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="24" height="24" rx="5" fill="#c13030"/>
-              <text x="12" y="17" textAnchor="middle" fill="#fef5e4" fontSize="14" fontWeight="900" fontFamily="sans-serif">V</text>
+              <rect width="24" height="24" rx="5" fill="#1a2235"/>
+              <text x="12" y="17" textAnchor="middle" fill="#c13030" fontSize="14" fontWeight="900" fontFamily="sans-serif">V</text>
             </svg>
           <span className="font-bold tracking-tight">Vouch</span>
         </div>

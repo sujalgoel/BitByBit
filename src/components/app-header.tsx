@@ -12,8 +12,8 @@ export function AppHeader() {
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link href={isEmployer ? '/employer' : '/freelancer'} className="flex items-center gap-2.5 group">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-              <rect width="24" height="24" rx="5" fill="#c13030"/>
-              <text x="12" y="17" textAnchor="middle" fill="#fef5e4" fontSize="14" fontWeight="900" fontFamily="sans-serif">V</text>
+              <rect width="24" height="24" rx="5" fill="#1a2235"/>
+              <text x="12" y="17" textAnchor="middle" fill="#c13030" fontSize="14" fontWeight="900" fontFamily="sans-serif">V</text>
             </svg>
           <span className="font-black tracking-tight text-sm text-foreground">Vouch</span>
         </Link>
