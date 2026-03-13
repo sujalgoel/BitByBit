@@ -9,7 +9,7 @@ export default function LandingPage() {
           <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
             <span className="text-primary-foreground text-xs font-black">B</span>
           </div>
-          <span className="font-bold tracking-tight">BitByBit</span>
+          <span className="font-bold tracking-tight">Arbitr</span>
         </div>
         <div className="flex gap-2">
           <Button asChild variant="ghost" size="sm">
@@ -96,7 +96,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-border/50 px-6 py-6 text-center text-xs text-muted-foreground space-y-1">
-        <div>BitByBit · Built for IIT Roorkee Hackathon 2026</div>
+        <div>Arbitr · Built for IIT Roorkee Hackathon 2026</div>
         <div className="opacity-60">Team Core · cogni2053350 · Sujal Goel</div>
       </footer>
     </div>

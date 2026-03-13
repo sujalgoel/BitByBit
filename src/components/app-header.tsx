@@ -14,7 +14,7 @@ export function AppHeader() {
           <div className="w-6 h-6 rounded bg-primary flex items-center justify-center shrink-0">
             <span className="text-primary-foreground text-xs font-black leading-none">B</span>
           </div>
-          <span className="font-black tracking-tight text-sm text-foreground">BitByBit</span>
+          <span className="font-black tracking-tight text-sm text-foreground">Arbitr</span>
         </Link>
 
         {session && (

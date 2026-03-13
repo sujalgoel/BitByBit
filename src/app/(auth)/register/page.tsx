@@ -47,7 +47,7 @@ export default function RegisterPage() {
           <div className="w-7 h-7 rounded bg-primary flex items-center justify-center">
             <span className="text-primary-foreground text-sm font-black">B</span>
           </div>
-          <span className="font-black tracking-tight">BitByBit</span>
+          <span className="font-black tracking-tight">Arbitr</span>
         </div>
 
         <div className="space-y-6">
