@@ -17,7 +17,7 @@ const spaceMono = Space_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Arbitr — AI Freelance Escrow',
+  title: 'Vouch — AI Freelance Escrow',
   description: 'Autonomous AI-powered milestone-based freelance payments',
   authors: [{ name: 'Sujal Goel' }],
   keywords: ['AI', 'freelance', 'escrow', 'IIT Roorkee', 'cogni2053350'],
