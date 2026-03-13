@@ -2,6 +2,8 @@
 
 > Built for IIT Roorkee Hackathon 2026 · Team Core · cogni2053350 · Sujal Goel
 
+**Live:** https://vouch-core.vercel.app
+
 Vouch is an autonomous AI intermediary between employers and freelancers. It generates milestones from a plain-English brief, locks funds in escrow, evaluates submitted work using AI, and releases payment only when quality is verified.
 
 ---
