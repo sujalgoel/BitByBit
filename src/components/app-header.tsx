@@ -12,7 +12,7 @@ export function AppHeader() {
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link href={isEmployer ? '/employer' : '/freelancer'} className="flex items-center gap-2.5 group">
           <div className="w-6 h-6 rounded bg-primary flex items-center justify-center shrink-0">
-            <span className="text-primary-foreground text-xs font-black leading-none">B</span>
+            <span className="text-primary-foreground text-xs font-black leading-none">V</span>
           </div>
           <span className="font-black tracking-tight text-sm text-foreground">Vouch</span>
         </Link>

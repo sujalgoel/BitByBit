@@ -7,7 +7,7 @@ export default function LandingPage() {
       <nav className="border-b border-border/50 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground text-xs font-black">B</span>
+            <span className="text-primary-foreground text-xs font-black">V</span>
           </div>
           <span className="font-bold tracking-tight">Vouch</span>
         </div>

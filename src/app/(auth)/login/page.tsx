@@ -30,7 +30,7 @@ export default function LoginPage() {
       <div className="hidden md:flex flex-col justify-between bg-card border-r border-border/40 p-10">
         <div className="flex items-center gap-2.5">
           <div className="w-7 h-7 rounded bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground text-sm font-black">B</span>
+            <span className="text-primary-foreground text-sm font-black">V</span>
           </div>
           <span className="font-black tracking-tight">Vouch</span>
         </div>
