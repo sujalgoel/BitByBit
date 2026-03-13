@@ -36,42 +36,56 @@ export default function OgImage() {
           >
             V
           </div>
-          <span style={{ color: '#fef5e4', fontSize: '28px', fontWeight: 900, letterSpacing: '-0.5px' }}>
+          <div style={{ color: '#fef5e4', fontSize: '28px', fontWeight: 900, letterSpacing: '-0.5px', display: 'flex' }}>
             Vouch
-          </span>
+          </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div style={{ color: '#c13030', fontSize: '18px', fontWeight: 600, letterSpacing: '3px', textTransform: 'uppercase' }}>
-            Autonomous AI Escrow
+          <div style={{ color: '#c13030', fontSize: '18px', fontWeight: 600, letterSpacing: '3px', display: 'flex' }}>
+            AUTONOMOUS AI ESCROW
           </div>
-          <div
-            style={{
-              color: '#fef5e4',
-              fontSize: '64px',
-              fontWeight: 900,
-              lineHeight: 1.1,
-              letterSpacing: '-2px',
-              maxWidth: '800px',
-            }}
-          >
-            Freelance work,
-            <br />
-            <span style={{ color: '#c13030' }}>verified by AI.</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div
+              style={{
+                color: '#fef5e4',
+                fontSize: '64px',
+                fontWeight: 900,
+                lineHeight: 1.1,
+                letterSpacing: '-2px',
+                display: 'flex',
+              }}
+            >
+              Freelance work,
+            </div>
+            <div
+              style={{
+                color: '#c13030',
+                fontSize: '64px',
+                fontWeight: 900,
+                lineHeight: 1.1,
+                letterSpacing: '-2px',
+                display: 'flex',
+              }}
+            >
+              verified by AI.
+            </div>
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: '40px' }}>
-          {[
-            { label: 'AI Milestones', icon: '🧠' },
-            { label: 'Escrow Payments', icon: '🔒' },
-            { label: 'PFI Score', icon: '📊' },
-          ].map((f) => (
-            <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: '20px' }}>{f.icon}</span>
-              <span style={{ color: '#9aacbe', fontSize: '16px', fontWeight: 500 }}>{f.label}</span>
-            </div>
-          ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ fontSize: '20px', display: 'flex' }}>🧠</div>
+            <div style={{ color: '#9aacbe', fontSize: '16px', fontWeight: 500, display: 'flex' }}>AI Milestones</div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ fontSize: '20px', display: 'flex' }}>🔒</div>
+            <div style={{ color: '#9aacbe', fontSize: '16px', fontWeight: 500, display: 'flex' }}>Escrow Payments</div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ fontSize: '20px', display: 'flex' }}>📊</div>
+            <div style={{ color: '#9aacbe', fontSize: '16px', fontWeight: 500, display: 'flex' }}>PFI Score</div>
+          </div>
         </div>
       </div>
     ),
