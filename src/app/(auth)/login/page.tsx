@@ -115,8 +115,8 @@ export default function LoginPage() {
 
           <div className="rounded-lg border border-border/40 bg-muted/20 p-3 space-y-1">
             <p className="text-xs font-mono text-muted-foreground/60 uppercase tracking-wider mb-2">Demo accounts</p>
-            <p className="text-xs font-mono text-muted-foreground">employer@demo.com · password123</p>
-            <p className="text-xs font-mono text-muted-foreground">freelancer@demo.com · password123</p>
+            <p className="text-xs font-mono text-muted-foreground">employer@demo.com · Demo@Vouch1</p>
+            <p className="text-xs font-mono text-muted-foreground">freelancer@demo.com · Demo@Vouch1</p>
           </div>
 
           <p className="text-center text-sm text-muted-foreground">

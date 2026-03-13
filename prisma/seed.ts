@@ -10,24 +10,24 @@ const adapter = new PrismaPg({ connectionString })
 const prisma = new PrismaClient({ adapter })
 
 async function main() {
-  const employerHash = await bcrypt.hash('password123', 12)
-  const freelancerHash = await bcrypt.hash('password123', 12)
+  const employerHash = await bcrypt.hash('Demo@Vouch1', 12)
+  const freelancerHash = await bcrypt.hash('Demo@Vouch1', 12)
 
   const employer = await prisma.user.upsert({
     where: { email: 'employer@demo.com' },
-    update: {},
+    update: { passwordHash: employerHash },
     create: { email: 'employer@demo.com', name: 'Demo Employer', role: 'EMPLOYER', passwordHash: employerHash },
   })
 
   const freelancer = await prisma.user.upsert({
     where: { email: 'freelancer@demo.com' },
-    update: {},
+    update: { passwordHash: freelancerHash },
     create: { email: 'freelancer@demo.com', name: 'Demo Freelancer', role: 'FREELANCER', passwordHash: freelancerHash, pfiScore: 720 },
   })
 
   console.log('Seeded demo accounts:')
-  console.log('Employer — email: employer@demo.com / password: password123 / id:', employer.id)
-  console.log('Freelancer — email: freelancer@demo.com / password: password123 / id:', freelancer.id)
+  console.log('Employer — email: employer@demo.com / password: Demo@Vouch1 / id:', employer.id)
+  console.log('Freelancer — email: freelancer@demo.com / password: Demo@Vouch1 / id:', freelancer.id)
 }
 
 main().catch(console.error).finally(() => prisma.$disconnect())
