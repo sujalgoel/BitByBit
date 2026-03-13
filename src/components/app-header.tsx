@@ -1,6 +1,7 @@
 'use client'
 import { signOut, useSession } from 'next-auth/react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export function AppHeader() {
   const { data: session } = useSession()
@@ -11,9 +12,7 @@ export function AppHeader() {
     <header className="border-b border-border/40 bg-background/95 backdrop-blur sticky top-0 z-50">
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link href={isEmployer ? '/employer' : '/freelancer'} className="flex items-center gap-2.5 group">
-          <div className="w-6 h-6 rounded bg-primary flex items-center justify-center shrink-0">
-            <span className="text-primary-foreground text-xs font-black leading-none">V</span>
-          </div>
+          <Image src="/icon" alt="Vouch" width={24} height={24} className="rounded shrink-0" />
           <span className="font-black tracking-tight text-sm text-foreground">Vouch</span>
         </Link>
 
