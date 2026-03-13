@@ -1,7 +1,6 @@
 'use client'
 import { signOut, useSession } from 'next-auth/react'
 import Link from 'next/link'
-import Image from 'next/image'
 
 export function AppHeader() {
   const { data: session } = useSession()
@@ -12,7 +11,10 @@ export function AppHeader() {
     <header className="border-b border-border/40 bg-background/95 backdrop-blur sticky top-0 z-50">
       <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
         <Link href={isEmployer ? '/employer' : '/freelancer'} className="flex items-center gap-2.5 group">
-          <Image src="/icon" alt="Vouch" width={24} height={24} className="rounded shrink-0" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+              <rect width="24" height="24" rx="5" fill="#c13030"/>
+              <text x="12" y="17" textAnchor="middle" fill="#fef5e4" fontSize="14" fontWeight="900" fontFamily="sans-serif">V</text>
+            </svg>
           <span className="font-black tracking-tight text-sm text-foreground">Vouch</span>
         </Link>
 
