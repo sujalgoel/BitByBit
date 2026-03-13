@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { AgentType } from '@prisma/client'
+type AgentType = 'ORCHESTRATOR' | 'REQUIREMENT' | 'QA' | 'PFI'
 
 export async function logAgentStep({
   agentType,

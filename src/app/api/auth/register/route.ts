@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
-import { Role } from '@prisma/client'
 
 export async function POST(req: NextRequest) {
   const { email, password, name, role } = await req.json()
@@ -21,7 +20,7 @@ export async function POST(req: NextRequest) {
 
   const passwordHash = await bcrypt.hash(password, 12)
   const user = await prisma.user.create({
-    data: { email, name, role: role as Role, passwordHash },
+    data: { email, name, role, passwordHash },
     select: { id: true, email: true, name: true, role: true },
   })
 

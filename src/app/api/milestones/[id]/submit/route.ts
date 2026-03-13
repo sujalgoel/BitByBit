@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { handleMilestoneSubmitted } from '@/lib/agents/orchestrator'
-import { DeliverableType } from '@prisma/client'
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth()
@@ -35,7 +34,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       milestoneId: id,
       freelancerId: session.user.id,
       deliverableUrl,
-      deliverableType: deliverableType as DeliverableType,
+      deliverableType,
       notes,
     },
   })
