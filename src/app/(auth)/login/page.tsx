@@ -63,7 +63,7 @@ export default function LoginPage() {
         </div>
 
         <div className="text-xs text-muted-foreground/50 font-mono">
-          Team Core · cogni2053350 · Sujal Goel
+          Team CORE · cogni2053350 · Sujal Goel
         </div>
       </div>
 

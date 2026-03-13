@@ -1,6 +1,6 @@
 # Vouch — Autonomous AI Freelance Escrow Platform
 
-> Built for IIT Roorkee Hackathon 2026 · Team Core · cogni2053350 · Sujal Goel
+> Built for IIT Roorkee Hackathon 2026 · Team CORE · cogni2053350 · Sujal Goel
 
 **Live:** https://vouch-core.vercel.app
 

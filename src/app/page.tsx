@@ -98,7 +98,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-border/50 px-6 py-6 text-center text-xs text-muted-foreground space-y-1">
         <div>Vouch · Built for IIT Roorkee Hackathon 2026</div>
-        <div className="opacity-60">Team Core · cogni2053350 · Sujal Goel</div>
+        <div className="opacity-60">Team CORE · cogni2053350 · Sujal Goel</div>
       </footer>
     </div>
   )
