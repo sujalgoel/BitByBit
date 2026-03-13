@@ -18,7 +18,7 @@ export function MilestoneCard({
     payoutAmount: number
     paidAmount?: number | null
     order: number
-    dueDate: string
+    dueDate: Date | string
     submissions?: {
       qaVerdict?: string | null
       qaReasoning?: string | null
