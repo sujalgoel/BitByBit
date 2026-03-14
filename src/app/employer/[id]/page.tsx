@@ -129,17 +129,17 @@ export default async function EmployerProjectPage({
           {project.milestones.map((m) => (
             <div key={m.id} className="space-y-2">
               <MilestoneCard milestone={m} />
+              {(m.status === 'REJECTED' || m.status === 'SUBMITTED') && (
+                <form action={`/api/milestones/${m.id}/approve`} method="POST">
+                  <button
+                    type="submit"
+                    className="w-full h-10 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
+                  >
+                    <span>✓</span> Approve & Release ${m.payoutAmount}
+                  </button>
+                </form>
+              )}
               <div className="flex items-center justify-end gap-3 px-1">
-                {(m.status === 'REJECTED' || m.status === 'SUBMITTED') && (
-                  <form action={`/api/milestones/${m.id}/approve`} method="POST">
-                    <button
-                      type="submit"
-                      className="text-xs font-mono font-bold text-primary border border-primary/30 bg-primary/5 hover:bg-primary/10 rounded-lg px-3 py-1.5 transition-all"
-                    >
-                      ✓ Manually Approve & Release Payment
-                    </button>
-                  </form>
-                )}
                 {m.status === 'APPROVED' && m.submissions[0]?.disputed === false && project.status !== 'DISPUTED' && (
                   <form action={`/api/milestones/${m.id}/dispute`} method="POST">
                     <button
