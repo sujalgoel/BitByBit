@@ -32,7 +32,7 @@ export default async function FreelancerProjectPage({ params }: { params: Promis
 
   if (!project || project.freelancerId !== session.user.id) notFound()
 
-  const nextMilestone = project.milestones.find((m) => m.status === 'PENDING')
+  const nextMilestone = project.milestones.find((m) => m.status === 'PENDING' || m.status === 'REJECTED')
   const approved = project.milestones.filter((m) => m.status === 'APPROVED').length
   const total = project.milestones.length
   const earned = project.milestones.reduce((sum, m) => sum + (m.paidAmount ?? 0), 0)

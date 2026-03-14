@@ -25,7 +25,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (milestone.project.freelancerId !== session.user.id) {
     return NextResponse.json({ error: 'Not assigned to this project' }, { status: 403 })
   }
-  if (milestone.status !== 'PENDING') {
+  if (!['PENDING', 'REJECTED'].includes(milestone.status)) {
     return NextResponse.json({ error: 'Milestone already submitted or resolved' }, { status: 400 })
   }
 
