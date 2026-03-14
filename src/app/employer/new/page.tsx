@@ -130,12 +130,16 @@ export default function NewProjectPage() {
                 <span>${parseFloat(form.totalBudget).toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-muted-foreground">
-                <span>Platform fee (1%)</span>
-                <span>${(parseFloat(form.totalBudget) * 0.01).toFixed(2)}</span>
+                <span>Platform fee (10%)</span>
+                <span>${(parseFloat(form.totalBudget) * 0.10).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-muted-foreground/50 text-[10px]">
+                <span>↳ includes 5% success bonus (returned to freelancer on full delivery)</span>
+                <span>${(parseFloat(form.totalBudget) * 0.05).toFixed(2)}</span>
               </div>
               <div className="flex justify-between font-bold text-foreground border-t border-border/40 pt-1.5">
                 <span>Total charged</span>
-                <span>${(parseFloat(form.totalBudget) * 1.01).toFixed(2)}</span>
+                <span>${(parseFloat(form.totalBudget) * 1.10).toFixed(2)}</span>
               </div>
             </div>
           )}

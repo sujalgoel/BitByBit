@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   }
 
   const budget = parseFloat(totalBudget)
-  const platformFee = Math.round(budget * 0.01 * 100) / 100
+  const platformFee = Math.round(budget * 0.10 * 100) / 100
   const chargeAmount = Math.round((budget + platformFee) * 100)
 
   let paymentIntent
