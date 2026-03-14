@@ -113,7 +113,7 @@ export default async function EmployerProjectPage({
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-muted-foreground font-mono">Invite link:</span>
                   <code className="text-xs font-mono bg-muted/40 px-2 py-0.5 rounded select-all">
-                    vouch-core.vercel.app/freelancer/marketplace
+                    vouch-core.vercel.app/freelancer/marketplace/{id}
                   </code>
                 </div>
               </div>

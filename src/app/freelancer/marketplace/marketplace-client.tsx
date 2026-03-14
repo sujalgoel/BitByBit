@@ -40,7 +40,6 @@ const SORTS = ['Newest', 'Budget: High', 'Budget: Low', 'Most Applicants']
 
 export function MarketplaceClient() {
   const [projects, setProjects] = useState<Project[]>([])
-  const [applied, setApplied] = useState<Record<string, boolean>>({})
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('Newest')
@@ -51,11 +50,6 @@ export function MarketplaceClient() {
       .then(r => r.json())
       .then(data => { setProjects(Array.isArray(data) ? data : []); setLoading(false) })
   }, [])
-
-  async function apply(projectId: string) {
-    setApplied(prev => ({ ...prev, [projectId]: true }))
-    await fetch(`/api/projects/${projectId}/apply`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
-  }
 
   const categories = useMemo(() => {
     const cats = new Set(projects.map(p => getCategory(p.title, p.description).label))
@@ -156,15 +150,15 @@ export function MarketplaceClient() {
           <div className="space-y-4">
             {filtered.map(p => {
               const cat = getCategory(p.title, p.description)
-              const hasApplied = applied[p.id] ?? false
               const avgPayout = p.milestones.length > 0
                 ? p.totalBudget / p.milestones.length
                 : p.totalBudget
 
               return (
-                <div
+                <Link
                   key={p.id}
-                  className="group bg-card border border-border/40 hover:border-primary/40 rounded-2xl p-6 transition-all"
+                  href={`/freelancer/marketplace/${p.id}`}
+                  className="group block bg-card border border-border/40 hover:border-primary/40 rounded-2xl p-6 transition-all"
                 >
                   <div className="flex flex-col md:flex-row md:items-start gap-5">
 
@@ -209,20 +203,12 @@ export function MarketplaceClient() {
                         <div className="text-2xl font-black font-mono text-primary">${p.totalBudget.toLocaleString()}</div>
                         <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider">budget</div>
                       </div>
-                      <button
-                        onClick={() => apply(p.id)}
-                        disabled={hasApplied}
-                        className={`h-9 px-5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                          hasApplied
-                            ? 'bg-primary/10 text-primary border border-primary/30 cursor-default'
-                            : 'bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105'
-                        }`}
-                      >
-                        {hasApplied ? '✓ Applied' : 'Apply Now'}
-                      </button>
+                      <span className="h-9 px-5 rounded-xl text-xs font-bold bg-primary/10 text-primary border border-primary/30 flex items-center whitespace-nowrap">
+                        View Details →
+                      </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               )
             })}
           </div>
