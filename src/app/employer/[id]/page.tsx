@@ -133,7 +133,7 @@ export default async function EmployerProjectPage({
                 <form action={`/api/milestones/${m.id}/approve`} method="POST">
                   <button
                     type="submit"
-                    className="w-full h-10 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2"
+                    className="w-full h-10 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>✓</span> Approve & Release ${m.payoutAmount}
                   </button>
