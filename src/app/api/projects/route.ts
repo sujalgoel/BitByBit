@@ -36,12 +36,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
   }
 
-  const paymentIntent = await stripe.paymentIntents.create({
-    amount: Math.round(totalBudget * 100),
-    currency: 'usd',
-    capture_method: 'automatic',
-    metadata: { employerId: session.user.id },
-  })
+  let paymentIntent
+  try {
+    paymentIntent = await stripe.paymentIntents.create({
+      amount: Math.round(totalBudget * 100),
+      currency: 'usd',
+      capture_method: 'automatic',
+      metadata: { employerId: session.user.id },
+    })
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return NextResponse.json({ error: `Stripe error: ${msg}` }, { status: 502 })
+  }
 
   const project = await prisma.project.create({
     data: {
