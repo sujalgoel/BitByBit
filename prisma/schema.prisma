@@ -64,6 +64,8 @@ model Project {
   description           String
   status                ProjectStatus @default(ANALYZING)
   totalBudget           Float
+  successFee            Float?
+  successFeePaid        Boolean       @default(false)
   stripePaymentIntentId String?
   assignedAt            DateTime?
   createdAt             DateTime      @default(now())
@@ -102,6 +104,7 @@ model Submission {
   qaVerdict       QAVerdict?
   qaReasoning     String?
   qaScore         Float?
+  disputed        Boolean         @default(false)
   submittedAt     DateTime        @default(now())
 
   milestoneId  String

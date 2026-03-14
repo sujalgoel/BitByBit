@@ -138,6 +138,28 @@ export async function handleProjectSettled({
   projectId: string
   freelancerId: string
 }) {
+  const project = await prisma.project.findUnique({
+    where: { id: projectId },
+    include: { milestones: true },
+  })
+
+  if (project) {
+    const anyRejected = project.milestones.some((m) => m.status === 'REJECTED')
+    if (!anyRejected) {
+      const successFee = Math.round(project.totalBudget * 0.05 * 100) / 100
+      await prisma.project.update({
+        where: { id: projectId },
+        data: { successFee, successFeePaid: true },
+      })
+      await triggerPayout({ projectId, milestoneId: 'success-fee', amount: successFee, freelancerId })
+      await logAgentStep({
+        agentType: 'ORCHESTRATOR',
+        message: `Success fee released: $${successFee} (5% of $${project.totalBudget})`,
+        projectId,
+      })
+    }
+  }
+
   await logAgentStep({ agentType: 'ORCHESTRATOR', message: 'Dispatching PFIAgent', projectId })
   const result = await runPFIAgent(freelancerId)
   await logAgentStep({ agentType: 'ORCHESTRATOR', message: `PFI updated: ${result.score}`, projectId })

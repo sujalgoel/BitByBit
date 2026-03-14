@@ -38,6 +38,7 @@ export default async function EmployerProjectPage({
 
   const approved = project.milestones.filter((m) => m.status === 'APPROVED').length
   const totalPaid = project.milestones.reduce((sum, m) => sum + (m.paidAmount ?? 0), 0)
+    + (project.successFeePaid ? (project.successFee ?? 0) : 0)
   const pct = project.milestones.length > 0 ? (approved / project.milestones.length) * 100 : 0
 
   return (
@@ -62,7 +63,7 @@ export default async function EmployerProjectPage({
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-4 gap-4">
           <div className="bg-card border border-border/40 rounded-xl p-4">
             <div className="text-2xl font-black font-mono">${project.totalBudget.toLocaleString()}</div>
             <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Total Budget</div>
@@ -70,6 +71,14 @@ export default async function EmployerProjectPage({
           <div className="bg-card border border-border/40 rounded-xl p-4">
             <div className="text-2xl font-black font-mono text-primary">${totalPaid.toFixed(2)}</div>
             <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Released</div>
+          </div>
+          <div className="bg-card border border-border/40 rounded-xl p-4">
+            <div className="text-2xl font-black font-mono text-accent-foreground">
+              ${(project.totalBudget * 0.05).toFixed(2)}
+            </div>
+            <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">
+              Success Fee {project.successFeePaid ? '✓' : '(on completion)'}
+            </div>
           </div>
           <div className="bg-card border border-border/40 rounded-xl p-4">
             <div className="text-2xl font-black font-mono">{approved}<span className="text-muted-foreground">/{project.milestones.length}</span></div>
@@ -99,7 +108,22 @@ export default async function EmployerProjectPage({
         <div className="space-y-3">
           <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Milestones</p>
           {project.milestones.map((m) => (
-            <MilestoneCard key={m.id} milestone={m} />
+            <div key={m.id} className="space-y-2">
+              <MilestoneCard milestone={m} />
+              {m.status === 'APPROVED' && m.submissions[0]?.disputed === false && project.status !== 'DISPUTED' && (
+                <form action={`/api/milestones/${m.id}/dispute`} method="POST" className="flex justify-end">
+                  <button
+                    type="submit"
+                    className="text-xs font-mono text-destructive hover:underline px-2 py-1"
+                  >
+                    Raise Dispute
+                  </button>
+                </form>
+              )}
+              {m.submissions[0]?.disputed && (
+                <div className="text-xs font-mono text-destructive text-right px-2">⚠ Disputed</div>
+              )}
+            </div>
           ))}
         </div>
 

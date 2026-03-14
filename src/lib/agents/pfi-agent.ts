@@ -55,13 +55,14 @@ export async function runPFIAgent(userId: string): Promise<PFIResult> {
     (s) => new Date(s.submittedAt) <= new Date(s.milestone.dueDate)
   )
 
+  const disputed = submissions.filter((s) => s.disputed)
   const avgQAScore =
     approved.length > 0
       ? approved.reduce((sum, s) => sum + (s.qaScore ?? 0), 0) / approved.length / 100
       : 0
   const deadlineAdherenceRate = onTime.length / total
   const completionRate = approved.length / total
-  const disputeFreeRate = 1.0
+  const disputeFreeRate = disputed.length === 0 ? 1.0 : (total - disputed.length) / total
 
   const metrics: PFIMetrics = { avgQAScore, deadlineAdherenceRate, completionRate, disputeFreeRate }
   const score = calculatePFI(metrics)
