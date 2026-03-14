@@ -24,6 +24,10 @@ export default async function FreelancerDashboard() {
     prisma.user.findUnique({ where: { id: session.user.id }, select: { pfiScore: true } }),
   ])
 
+  const totalEarned = projects.reduce((sum, p) =>
+    sum + p.milestones.reduce((ms, m) => ms + (m.paidAmount ?? 0), 0), 0
+  )
+
   const pfiScore = user?.pfiScore ?? 500
   const pfiLabel = pfiScore >= 900 ? 'EXCELLENT' : pfiScore >= 750 ? 'GOOD' : pfiScore >= 600 ? 'FAIR' : 'BUILDING'
 
@@ -46,6 +50,21 @@ export default async function FreelancerDashboard() {
               <div className="text-xs font-mono text-muted-foreground">{pfiLabel} · PFI Score</div>
             </div>
           </Link>
+        </div>
+
+        <div className="grid grid-cols-3 gap-4">
+          <div className="bg-card border border-border/40 rounded-xl p-4">
+            <div className="text-2xl font-black font-mono text-primary">${totalEarned.toFixed(2)}</div>
+            <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Total Earned</div>
+          </div>
+          <div className="bg-card border border-border/40 rounded-xl p-4">
+            <div className="text-2xl font-black font-mono">{projects.length}</div>
+            <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Projects</div>
+          </div>
+          <div className="bg-card border border-border/40 rounded-xl p-4">
+            <div className="text-2xl font-black font-mono">{projects.filter(p => p.status === 'SETTLED').length}</div>
+            <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Completed</div>
+          </div>
         </div>
 
         {projects.length === 0 ? (

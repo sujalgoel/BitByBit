@@ -35,6 +35,7 @@ export default async function FreelancerProjectPage({ params }: { params: Promis
   const nextMilestone = project.milestones.find((m) => m.status === 'PENDING')
   const approved = project.milestones.filter((m) => m.status === 'APPROVED').length
   const total = project.milestones.length
+  const earned = project.milestones.reduce((sum, m) => sum + (m.paidAmount ?? 0), 0)
 
   return (
     <div className="min-h-screen">
@@ -59,16 +60,21 @@ export default async function FreelancerProjectPage({ params }: { params: Promis
         </div>
 
         {total > 0 && (
-          <div className="bg-card border border-border/40 rounded-xl p-4">
-            <div className="flex justify-between text-xs font-mono text-muted-foreground mb-2">
-              <span>Overall Progress</span>
-              <span className="text-foreground font-bold">{approved}/{total} milestones approved</span>
+          <div className="grid grid-cols-3 gap-4">
+            <div className="bg-card border border-border/40 rounded-xl p-4">
+              <div className="text-2xl font-black font-mono text-primary">${earned.toFixed(2)}</div>
+              <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Earned</div>
             </div>
-            <div className="h-2 bg-muted rounded-full overflow-hidden">
-              <div
-                className="h-full bg-primary rounded-full transition-all"
-                style={{ width: `${total > 0 ? (approved / total) * 100 : 0}%` }}
-              />
+            <div className="bg-card border border-border/40 rounded-xl p-4">
+              <div className="text-2xl font-black font-mono">${(project.totalBudget - earned).toFixed(2)}</div>
+              <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Remaining</div>
+            </div>
+            <div className="bg-card border border-border/40 rounded-xl p-4">
+              <div className="text-2xl font-black font-mono">{approved}<span className="text-muted-foreground">/{total}</span></div>
+              <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Milestones</div>
+              <div className="mt-2 h-1 bg-muted rounded-full overflow-hidden">
+                <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${(approved / total) * 100}%` }} />
+              </div>
             </div>
           </div>
         )}
