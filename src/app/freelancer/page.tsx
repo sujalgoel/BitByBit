@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 import { AppHeader } from '@/components/app-header'
+import { PayoutButton } from '@/components/payout-modal'
 
 const statusDot: Record<string, string> = {
   DRAFT: 'bg-muted-foreground',
@@ -53,9 +54,12 @@ export default async function FreelancerDashboard() {
         </div>
 
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-card border border-border/40 rounded-xl p-4">
-            <div className="text-2xl font-black font-mono text-primary">${totalEarned.toFixed(2)}</div>
-            <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Total Earned</div>
+          <div className="bg-card border border-border/40 rounded-xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-2xl font-black font-mono text-primary">${totalEarned.toFixed(2)}</div>
+              <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Total Earned</div>
+            </div>
+            <PayoutButton totalEarned={totalEarned} />
           </div>
           <div className="bg-card border border-border/40 rounded-xl p-4">
             <div className="text-2xl font-black font-mono">{projects.length}</div>
