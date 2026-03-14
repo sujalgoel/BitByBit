@@ -18,22 +18,27 @@ export function AppHeader() {
           <span className="font-black tracking-tight text-sm text-foreground">Vouch</span>
         </Link>
 
-        {session && (
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <span className="text-xs text-muted-foreground font-mono">{session.user.name}</span>
-              <span className="text-xs text-muted-foreground/40 font-mono">·</span>
-              <span className="text-xs font-mono text-muted-foreground/70">{role}</span>
-            </div>
-            <button
-              onClick={() => signOut({ callbackUrl: '/login' })}
-              className="text-xs text-muted-foreground hover:text-foreground transition-colors font-mono"
-            >
-              sign out
-            </button>
-          </div>
-        )}
+        <div className="flex items-center gap-4">
+          <Link href="/how-it-works" className="text-xs text-muted-foreground hover:text-foreground transition-colors font-mono hidden sm:block">
+            how it works
+          </Link>
+          {session && (
+            <>
+              <div className="hidden sm:flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                <span className="text-xs text-muted-foreground font-mono">{session.user.name}</span>
+                <span className="text-xs text-muted-foreground/40 font-mono">·</span>
+                <span className="text-xs font-mono text-muted-foreground/70">{role}</span>
+              </div>
+              <button
+                onClick={() => signOut({ callbackUrl: '/login' })}
+                className="text-xs text-muted-foreground hover:text-foreground transition-colors font-mono"
+              >
+                sign out
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </header>
   )
