@@ -35,7 +35,9 @@ export function AgentFeed({ projectId }: { projectId: string }) {
   }, [projectId])
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (logs.length > 0) {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    }
   }, [logs])
 
   return (
