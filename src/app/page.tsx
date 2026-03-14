@@ -13,7 +13,10 @@ export default function LandingPage() {
             </svg>
           <span className="font-bold tracking-tight">Vouch</span>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 items-center">
+          <Link href="/how-it-works" className="text-xs text-muted-foreground hover:text-foreground transition-colors font-mono px-2 hidden sm:block">
+            how it works
+          </Link>
           <Button asChild variant="ghost" size="sm">
             <Link href="/login">Sign In</Link>
           </Button>
@@ -76,9 +79,14 @@ export default function LandingPage() {
 
       <section className="px-6 pb-20">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-8 text-center">
-            How it works
-          </h2>
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+              How it works
+            </h2>
+            <Link href="/how-it-works" className="text-xs font-mono text-primary hover:underline">
+              full explainer →
+            </Link>
+          </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               { step: '01', title: 'Post a brief', desc: 'Describe your project. AI breaks it into milestones and funds an escrow.' },

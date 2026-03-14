@@ -77,8 +77,13 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <div className="text-xs text-muted-foreground/50 font-mono">
-          Team CORE · cogni2053350 · Sujal Goel
+        <div className="space-y-2">
+          <Link href="/how-it-works" className="text-xs font-mono text-primary hover:underline block">
+            How Vouch works →
+          </Link>
+          <div className="text-xs text-muted-foreground/50 font-mono">
+            Team CORE · cogni2053350 · Sujal Goel
+          </div>
         </div>
       </div>
 
@@ -161,6 +166,11 @@ export default function RegisterPage() {
             Already have an account?{' '}
             <Link href="/login" className="text-primary hover:underline font-medium">
               Sign in
+            </Link>
+          </p>
+          <p className="text-center text-xs text-muted-foreground/60">
+            <Link href="/how-it-works" className="hover:text-muted-foreground transition-colors">
+              How does Vouch work?
             </Link>
           </p>
         </div>
