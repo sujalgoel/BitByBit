@@ -24,7 +24,7 @@ export default async function FreelancerProjectPage({ params }: { params: Promis
     include: {
       milestones: {
         orderBy: { order: 'asc' },
-        include: { submissions: { orderBy: { submittedAt: 'desc' }, take: 1 } },
+        include: { submissions: { orderBy: { submittedAt: 'desc' }, take: 1, select: { qaVerdict: true, qaReasoning: true, qaScore: true, deliverableUrl: true, deliverableType: true } } },
       },
       employer: { select: { name: true } },
     },

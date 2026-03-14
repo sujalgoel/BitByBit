@@ -30,7 +30,7 @@ export default async function EmployerProjectPage({
     include: {
       milestones: {
         orderBy: { order: 'asc' },
-        include: { submissions: { orderBy: { submittedAt: 'desc' }, take: 1 } },
+        include: { submissions: { orderBy: { submittedAt: 'desc' }, take: 1, select: { qaVerdict: true, qaReasoning: true, qaScore: true, deliverableUrl: true, deliverableType: true, disputed: true } } },
       },
       freelancer: { select: { id: true, name: true, email: true, pfiScore: true } },
     },

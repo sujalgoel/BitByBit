@@ -23,6 +23,8 @@ export function MilestoneCard({
       qaVerdict?: string | null
       qaReasoning?: string | null
       qaScore?: number | null
+      deliverableUrl?: string | null
+      deliverableType?: string | null
     }[]
   }
 }) {
@@ -61,6 +63,22 @@ export function MilestoneCard({
           Due {new Date(milestone.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
         </span>
       </div>
+
+      {lastSubmission?.deliverableUrl && (
+        <div className="mt-3 flex items-center gap-2">
+          <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
+            {lastSubmission.deliverableType ?? 'Work'}:
+          </span>
+          <a
+            href={lastSubmission.deliverableUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-mono text-primary hover:underline truncate max-w-xs"
+          >
+            {lastSubmission.deliverableUrl}
+          </a>
+        </div>
+      )}
 
       {lastSubmission?.qaVerdict && (
         <div className={`mt-3 rounded-lg p-3 text-xs border ${
