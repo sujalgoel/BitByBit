@@ -146,10 +146,12 @@ export default async function EmployerProjectPage({
           ))}
         </div>
 
-        <div className="space-y-3">
-          <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Live Agent Activity</p>
-          <AgentFeed projectId={id} />
-        </div>
+        {project.status === 'ANALYZING' && (
+          <div className="space-y-3">
+            <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest">Live Agent Activity</p>
+            <AgentFeed projectId={id} />
+          </div>
+        )}
       </main>
     </div>
   )
