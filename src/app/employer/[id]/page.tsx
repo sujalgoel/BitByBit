@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { MilestoneCard } from '@/components/milestone-card'
 import { AgentFeed } from '@/components/agent-feed'
 import { AssignFreelancer } from '@/components/assign-freelancer'
+import { ApplicantsList } from '@/components/applicants-list'
 import { AppHeader } from '@/components/app-header'
 
 const statusDot: Record<string, string> = {
@@ -102,7 +103,24 @@ export default async function EmployerProjectPage({
             </div>
           </div>
         ) : project.status === 'ACTIVE' ? (
-          <AssignFreelancer projectId={id} />
+          <div className="space-y-4">
+            <div className="bg-card border border-border/40 rounded-xl p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Applicants</p>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-foreground font-mono">Invite link:</span>
+                  <code className="text-xs font-mono bg-muted/40 px-2 py-0.5 rounded select-all">
+                    vouch-core.vercel.app/freelancer/marketplace
+                  </code>
+                </div>
+              </div>
+              <ApplicantsList projectId={id} />
+            </div>
+            <div className="border border-dashed border-border/30 rounded-xl p-4">
+              <p className="text-xs font-mono text-muted-foreground mb-2">Or assign directly by ID</p>
+              <AssignFreelancer projectId={id} />
+            </div>
+          </div>
         ) : null}
 
         <div className="space-y-3">

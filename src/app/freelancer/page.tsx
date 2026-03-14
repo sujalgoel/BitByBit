@@ -36,6 +36,9 @@ export default async function FreelancerDashboard() {
           <div>
             <p className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-1">Freelancer</p>
             <h1 className="text-3xl font-black">{session.user.name}</h1>
+            <Link href="/freelancer/marketplace" className="inline-flex items-center gap-1.5 mt-2 text-xs font-mono text-primary hover:underline">
+              <span>🌐</span> Browse Open Projects
+            </Link>
           </div>
           <Link href="/freelancer/pfi" className="group">
             <div className="bg-card border border-border/40 rounded-xl px-5 py-3 text-right hover:border-primary/40 transition-all">
@@ -48,7 +51,9 @@ export default async function FreelancerDashboard() {
         {projects.length === 0 ? (
           <div className="border border-dashed border-border/40 rounded-xl py-20 text-center">
             <p className="text-muted-foreground text-sm">No projects assigned yet.</p>
-            <p className="text-muted-foreground/50 text-xs mt-1">Ask an employer to assign you to a project using your user ID.</p>
+            <Link href="/freelancer/marketplace" className="text-primary text-sm hover:underline mt-2 inline-block">
+              Browse the marketplace →
+            </Link>
           </div>
         ) : (
           <div className="space-y-3">

@@ -53,9 +53,10 @@ model User {
   pfiScore     Int      @default(500)
   createdAt    DateTime @default(now())
 
-  employerProjects   Project[]    @relation("EmployerProjects")
-  freelancerProjects Project[]    @relation("FreelancerProjects")
+  employerProjects   Project[]     @relation("EmployerProjects")
+  freelancerProjects Project[]     @relation("FreelancerProjects")
   submissions        Submission[]
+  applications       Application[] @relation("FreelancerApplications")
 }
 
 model Project {
@@ -75,8 +76,9 @@ model Project {
   freelancerId String?
   freelancer   User?  @relation("FreelancerProjects", fields: [freelancerId], references: [id])
 
-  milestones Milestone[]
-  agentLogs  AgentLog[]
+  milestones   Milestone[]
+  agentLogs    AgentLog[]
+  applications Application[]
 }
 
 model Milestone {
@@ -111,6 +113,20 @@ model Submission {
   milestone    Milestone @relation(fields: [milestoneId], references: [id])
   freelancerId String
   freelancer   User      @relation(fields: [freelancerId], references: [id])
+}
+
+model Application {
+  id           String   @id @default(cuid())
+  status       String   @default("PENDING")
+  message      String?
+  createdAt    DateTime @default(now())
+
+  projectId    String
+  project      Project  @relation(fields: [projectId], references: [id])
+  freelancerId String
+  freelancer   User     @relation("FreelancerApplications", fields: [freelancerId], references: [id])
+
+  @@unique([projectId, freelancerId])
 }
 
 model AgentLog {
