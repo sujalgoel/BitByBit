@@ -6,6 +6,7 @@ import { MilestoneCard } from '@/components/milestone-card'
 import { AgentFeed } from '@/components/agent-feed'
 import { AssignFreelancer } from '@/components/assign-freelancer'
 import { ApplicantsList } from '@/components/applicants-list'
+import { ApproveButton } from '@/components/approve-button'
 import { AppHeader } from '@/components/app-header'
 
 const statusDot: Record<string, string> = {
@@ -130,14 +131,7 @@ export default async function EmployerProjectPage({
             <div key={m.id} className="space-y-2">
               <MilestoneCard milestone={m} />
               {(m.status === 'REJECTED' || m.status === 'SUBMITTED') && (
-                <form action={`/api/milestones/${m.id}/approve`} method="POST">
-                  <button
-                    type="submit"
-                    className="w-full h-10 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>✓</span> Approve & Release ${m.payoutAmount}
-                  </button>
-                </form>
+                <ApproveButton milestoneId={m.id} payoutAmount={m.payoutAmount} />
               )}
               <div className="flex items-center justify-end gap-3 px-1">
                 {m.status === 'APPROVED' && m.submissions[0]?.disputed === false && project.status !== 'DISPUTED' && (
