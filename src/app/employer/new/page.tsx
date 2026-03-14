@@ -123,6 +123,23 @@ export default function NewProjectPage() {
             </div>
           </div>
 
+          {form.totalBudget && parseFloat(form.totalBudget) > 0 && (
+            <div className="rounded-lg border border-border/40 bg-muted/20 px-4 py-3 space-y-1.5 font-mono text-xs">
+              <div className="flex justify-between text-muted-foreground">
+                <span>Project budget</span>
+                <span>${parseFloat(form.totalBudget).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-muted-foreground">
+                <span>Platform fee (1%)</span>
+                <span>${(parseFloat(form.totalBudget) * 0.01).toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between font-bold text-foreground border-t border-border/40 pt-1.5">
+                <span>Total charged</span>
+                <span>${(parseFloat(form.totalBudget) * 1.01).toFixed(2)}</span>
+              </div>
+            </div>
+          )}
+
           {status && (
             <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3">
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0" />

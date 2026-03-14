@@ -65,6 +65,7 @@ model Project {
   description           String
   status                ProjectStatus @default(ANALYZING)
   totalBudget           Float
+  platformFee           Float?
   successFee            Float?
   successFeePaid        Boolean       @default(false)
   stripePaymentIntentId String?

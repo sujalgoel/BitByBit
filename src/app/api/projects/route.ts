@@ -36,13 +36,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
   }
 
+  const budget = parseFloat(totalBudget)
+  const platformFee = Math.round(budget * 0.01 * 100) / 100
+  const chargeAmount = Math.round((budget + platformFee) * 100)
+
   let paymentIntent
   try {
     paymentIntent = await stripe.paymentIntents.create({
-      amount: Math.round(totalBudget * 100),
+      amount: chargeAmount,
       currency: 'usd',
       capture_method: 'automatic',
-      metadata: { employerId: session.user.id },
+      metadata: { employerId: session.user.id, platformFee: platformFee.toString() },
     })
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err)
@@ -53,7 +57,8 @@ export async function POST(req: NextRequest) {
     data: {
       title,
       description,
-      totalBudget: parseFloat(totalBudget),
+      totalBudget: budget,
+      platformFee,
       stripePaymentIntentId: paymentIntent.id,
       employerId: session.user.id,
       status: 'ANALYZING',

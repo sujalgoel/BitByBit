@@ -68,6 +68,9 @@ export default async function EmployerProjectPage({
           <div className="bg-card border border-border/40 rounded-xl p-4">
             <div className="text-2xl font-black font-mono">${project.totalBudget.toLocaleString()}</div>
             <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider mt-1">Total Budget</div>
+            {project.platformFee && (
+              <div className="text-xs text-muted-foreground/60 font-mono mt-0.5">+${project.platformFee.toFixed(2)} platform fee</div>
+            )}
           </div>
           <div className="bg-card border border-border/40 rounded-xl p-4">
             <div className="text-2xl font-black font-mono text-primary">${totalPaid.toFixed(2)}</div>
