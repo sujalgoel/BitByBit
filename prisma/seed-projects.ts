@@ -63,7 +63,7 @@ async function main() {
   if (!employer) { console.error('Run seed.ts first'); process.exit(1) }
 
   for (const p of projects) {
-    const platformFee = Math.round(p.totalBudget * 0.01 * 100) / 100
+    const platformFee = Math.round(p.totalBudget * 0.10 * 100) / 100
     const project = await prisma.project.create({
       data: {
         title: p.title,
