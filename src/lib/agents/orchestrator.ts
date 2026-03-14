@@ -54,6 +54,7 @@ export async function handleMilestoneSubmitted({
   deliverableType,
   checklist,
   payoutAmount,
+  alreadyPaid = 0,
 }: {
   submissionId: string
   projectId: string
@@ -63,6 +64,7 @@ export async function handleMilestoneSubmitted({
   deliverableType: string
   checklist: { item: string; required: boolean; weight: number }[]
   payoutAmount: number
+  alreadyPaid?: number
 }) {
   await logAgentStep({ agentType: 'ORCHESTRATOR', message: 'Dispatching QAAgent', projectId })
 
@@ -81,13 +83,19 @@ export async function handleMilestoneSubmitted({
   })
 
   const { verdict, score } = result
-  const paidAmount =
+
+  // Calculate incremental payout — only pay what hasn't been paid yet
+  const totalEarned =
     verdict === 'FULL'
       ? payoutAmount
       : verdict === 'PARTIAL'
         ? (score / 100) * payoutAmount
-        : 0
-  const refundAmount = payoutAmount - paidAmount
+        : alreadyPaid
+  const incrementalPayout = Math.max(0, totalEarned - alreadyPaid)
+  const newTotalPaid = alreadyPaid + incrementalPayout
+
+  // PARTIAL → keep REJECTED so freelancer can resubmit for full amount
+  const newStatus = verdict === 'FULL' ? 'APPROVED' : 'REJECTED'
 
   await prisma.submission.update({
     where: { id: submissionId },
@@ -97,16 +105,18 @@ export async function handleMilestoneSubmitted({
   await prisma.milestone.update({
     where: { id: milestoneId },
     data: {
-      status: verdict === 'UNMET' ? 'REJECTED' : 'APPROVED',
-      paidAmount: paidAmount > 0 ? paidAmount : undefined,
+      status: newStatus,
+      paidAmount: newTotalPaid > 0 ? newTotalPaid : undefined,
     },
   })
 
-  if (paidAmount > 0) {
-    await triggerPayout({ projectId, milestoneId, amount: paidAmount, freelancerId })
-    await logAgentStep({ agentType: 'ORCHESTRATOR', message: `Payout triggered: $${paidAmount}`, projectId })
+  if (incrementalPayout > 0) {
+    await triggerPayout({ projectId, milestoneId, amount: incrementalPayout, freelancerId })
+    await logAgentStep({ agentType: 'ORCHESTRATOR', message: `Payout triggered: $${incrementalPayout.toFixed(2)}`, projectId })
   }
 
+  // Only refund when milestone is fully resolved (FULL verdict)
+  const refundAmount = verdict === 'FULL' ? 0 : 0 // held in escrow until resolved
   if (refundAmount > 0 && project?.stripePaymentIntentId) {
     await triggerRefund({
       stripePaymentIntentId: project.stripePaymentIntentId,

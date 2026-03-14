@@ -50,6 +50,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     deliverableType,
     checklist: milestone.checklist as { item: string; required: boolean; weight: number }[],
     payoutAmount: milestone.payoutAmount,
+    alreadyPaid: milestone.paidAmount ?? 0,
   }).catch(console.error)
 
   return NextResponse.json(submission, { status: 201 })
